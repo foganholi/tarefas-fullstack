@@ -75,4 +75,3 @@ curl "http://localhost:8085/tarefas?status=PENDENTE"
 cd backend
 mvn clean test
 ```
-
