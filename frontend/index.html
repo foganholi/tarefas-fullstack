@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de tarefas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="container">
+    <header>
+        <p class="eyebrow">Organização diária</p>
+        <h1>Gerenciador de tarefas</h1>
+        <p>Registre atividades e acompanhe o andamento de cada uma.</p>
+    </header>
+
+    <section class="panel">
+        <form id="task-form">
+            <label>Título <input id="title" maxlength="140" required></label>
+            <label>Descrição <textarea id="description" maxlength="800" rows="3"></textarea></label>
+            <button type="submit">Adicionar tarefa</button>
+        </form>
+    </section>
+
+    <section class="toolbar">
+        <label>Filtrar por status
+            <select id="status-filter">
+                <option value="">Todos</option>
+                <option value="PENDENTE">Pendente</option>
+                <option value="EM_ANDAMENTO">Em andamento</option>
+                <option value="CONCLUIDA">Concluída</option>
+            </select>
+        </label>
+        <span id="message" role="status"></span>
+    </section>
+
+    <section id="task-list" class="task-list" aria-live="polite"></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
+
