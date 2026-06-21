@@ -32,4 +32,18 @@ class TarefasFullstackApplicationTests {
         .andExpect(status().isOk())
         .andExpect(jsonPath("$").isArray());
   }
+
+  @Test
+  void devePermitirOrigemDoFrontendEValidarDados() throws Exception {
+    mvc.perform(get("/tarefas").header("Origin", "http://localhost:5500"))
+        .andExpect(status().isOk())
+        .andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:5500"));
+
+    mvc.perform(
+            post("/tarefas")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"titulo\":\" \",\"descricao\":\"Teste\",\"status\":\"PENDENTE\"}"))
+        .andExpect(status().isBadRequest())
+        .andExpect(jsonPath("$.campos.titulo").exists());
+  }
 }

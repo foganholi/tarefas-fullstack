@@ -1,5 +1,6 @@
 package br.com.tarefasfullstack.exception;
 
+import jakarta.validation.ConstraintViolationException;
 import java.time.LocalDateTime;
 import java.util.*;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -32,7 +33,8 @@ public class ApiExceptionHandler {
   @ExceptionHandler({
     HttpMessageNotReadableException.class,
     HandlerMethodValidationException.class,
-    MethodArgumentTypeMismatchException.class
+    MethodArgumentTypeMismatchException.class,
+    ConstraintViolationException.class
   })
   ResponseEntity<ApiError> fmt(Exception e) {
     return r(HttpStatus.BAD_REQUEST, "Formato de requisição inválido", Map.of());

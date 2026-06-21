@@ -47,6 +47,8 @@ python -m http.server 5500
 
 Abra `http://localhost:5500`.
 
+O backend aceita requisições do frontend servido em `localhost:5500` ou `127.0.0.1:5500`.
+
 ## API
 
 | Método | Rota | Descrição |
